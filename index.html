@@ -3,275 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Imago Creative Group | Jasa Desain, Kreatif & Marketing</title>
+<title>Imago Creative Group | Merry Christmas 🎄 Jasa Desain, Kreatif & Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
-
 :root{
---primary:#ff0000;
+--pine:#0f3d2e;
+--pine-dark:#082a20;
+--cranberry:#c1272d;
+--gold:#f2c14e;
+--snow:#fffaf2;
+--ink:#1d2b24;
 }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
-font-family:Segoe UI,Arial;
-background:#90D5FF; /*BACKGROUND UTAMA*/
-color:#000000;
+font-family:'Nunito','Segoe UI',Arial,sans-serif;
+background:var(--snow); /* BACKGROUND UTAMA */
+color:var(--ink);
 line-height:1.7;
 }
 
-/* NAV */
+h1,h2,h3{font-family:'Fraunces',Georgia,serif}
 
-nav{
-position:fixed;
-top:0;
-width:100%;
-background:#ffffff;
-color:white;
-z-index:100;
+/* LAMPU NATAL */
+.lights{
+position:fixed;top:0;left:0;width:100%;height:22px;z-index:200;
+display:flex;justify-content:space-around;
+background:linear-gradient(var(--pine-dark),var(--pine-dark)) top/100% 3px no-repeat;
+pointer-events:none;
 }
+.lights i{
+width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+margin-top:3px;animation:glow 2.4s infinite alternate;
+}
+.lights i:nth-child(4n+1){background:var(--cranberry);box-shadow:0 0 10px var(--cranberry)}
+.lights i:nth-child(4n+2){background:var(--gold);box-shadow:0 0 10px var(--gold);animation-delay:.6s}
+.lights i:nth-child(4n+3){background:#3fae6a;box-shadow:0 0 10px #3fae6a;animation-delay:1.2s}
+.lights i:nth-child(4n){background:#fff;box-shadow:0 0 10px #fff;animation-delay:1.8s}
+@keyframes glow{from{opacity:.35}to{opacity:1}}
 
-.navbox{
-max-width:1200px;
-margin:auto;
-padding:15px;
-display:flex;
-justify-content:space-between;
-}
+/* SALJU */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:150}
 
 /* HERO */
-
 .hero{
 min-height:100vh;
 background:
-linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.95)),
+radial-gradient(circle at 50% 120%,rgba(193,39,45,.35),transparent 55%),
+linear-gradient(rgba(8,42,32,.88),rgba(8,42,32,.96)),
 url("https://images.unsplash.com/photo-1492724441997-5dc865305da7");
-background-size:cover;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-color:white;
-padding:120px 20px;
+background-size:cover;background-position:center;
+display:flex;align-items:center;justify-content:center;
+text-align:center;color:var(--snow);
+padding:120px 20px 100px;
+position:relative;
 }
-
-.hero h1{
-font-size:48px;
-margin-bottom:20px;
+.hero::after{ /* tumpukan salju di bawah hero */
+content:"";position:absolute;left:0;bottom:-1px;width:100%;height:46px;
+background:var(--snow);
+-webkit-mask:radial-gradient(28px at 28px 0,#0000 98%,#000) 0 0/56px 100% repeat-x;
+mask:radial-gradient(28px at 28px 0,#0000 98%,#000) 0 0/56px 100% repeat-x;
 }
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin-bottom:18px;font-weight:800}
+.hero .greet{font-size:22px;color:var(--gold);font-weight:700;margin-bottom:14px}
+.hero p{max-width:560px;margin:auto;font-size:18px}
 
-/* CTA */
-
-.cta{
-margin-top:30px;
-}
-
+.cta{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .cta button{
-padding:14px 36px;
-border-radius:50px;
-border:none;
-font-weight:bold;
-cursor:pointer;
+padding:14px 34px;border-radius:50px;border:2px solid var(--gold);
+font:700 16px 'Nunito',sans-serif;cursor:pointer;transition:.25s;
 }
-
-.primary{
-background:white;
-}
-
-.secondary{
-background:transparent;
-border:2px solid white;
-color:white;
-}
+.primary{background:var(--gold);color:var(--pine-dark)}
+.primary:hover{background:#ffd978}
+.secondary{background:transparent;color:var(--snow)}
+.secondary:hover{background:rgba(242,193,78,.18)}
 
 /* SECTION */
-
-section{
-padding:80px 20px;
-max-width:1200px;
-margin:auto;
-}
-
-section h2{
-text-align:center;
-font-size:36px;
-margin-bottom:50px;
-}
+section{padding:80px 20px;max-width:1200px;margin:auto}
+section h2{text-align:center;font-size:clamp(28px,4vw,38px);margin-bottom:48px;color:var(--pine)}
 
 /* GRID */
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:30px;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
 
 .card{
-background:white;
-padding:25px;
-border-radius:20px;
-box-shadow:0 10px 30px rgba(0,0,0,.15);
+background:#fff;padding:24px;border-radius:18px;
+border:1px solid #eadfcb;border-top:5px solid var(--cranberry);
+box-shadow:0 8px 24px rgba(15,61,46,.1);
 }
-
-.divisi{
-font-size:12px;
-color:#777;
-}
-
-.card h3{
-margin:10px 0;
-}
-
+.card.kreatif{border-top-color:var(--gold)}
+.card.marketing{border-top-color:var(--pine)}
+.divisi{font-size:13px;color:#7a6f5c;font-weight:600}
+.card h3{margin:8px 0 4px;font-size:20px;color:var(--pine-dark)}
+.card p{font-weight:700;color:var(--cranberry)}
 .card button{
-margin-top:15px;
-width:100%;
-padding:12px;
-border:none;
-background:black;
-color:white;
-border-radius:10px;
-cursor:pointer;
+margin-top:16px;width:100%;padding:12px;border:none;
+background:var(--pine);color:#fff;border-radius:10px;
+font:700 15px 'Nunito',sans-serif;cursor:pointer;transition:background .2s;
 }
+.card button:hover{background:var(--cranberry)}
 
 /* EBOOK */
-
 .ebook{
-background:linear-gradient(135deg,#9e8282,#111);
-color:white;
-border-radius:40px;
-padding:80px 20px;
-text-align:center;
+background:linear-gradient(135deg,var(--cranberry),#7d1519);
+color:#fff;border-radius:36px;padding:70px 20px;text-align:center;
+border:4px dashed var(--gold);outline:6px solid var(--cranberry);outline-offset:-14px;
 }
-
-.discount{
-margin-top:20px;
-font-size:22px;
-font-weight:bold;
-}
+.ebook h2{color:#fff;margin-bottom:18px}
+.discount{margin-top:20px;font-size:22px;font-weight:800;color:var(--gold)}
 
 /* COUNTDOWN */
-
-.countdown{
-display:flex;
-justify-content:center;
-gap:10px;
-margin-top:30px;
-}
-
-.time{
-background:black;
-padding:15px;
-border-radius:10px;
-min-width:70px;
-}
-
-.time span{
-font-size:22px;
-font-weight:bold;
-display:block;
-}
-
-/* BUTTON EBOOK */
+.countdown{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.time{background:var(--pine-dark);padding:14px;border-radius:12px;min-width:76px;border:1px solid var(--gold);font-size:13px}
+.time span{font:800 26px 'Fraunces',serif;display:block;color:var(--gold)}
 
 .ebook button{
-margin-top:35px;
-padding:18px 42px;
-border-radius:50px;
-border:2px solid white;
-background:transparent;
-color:white;
-font-size:17px;
-font-weight:bold;
-cursor:pointer;
-transition:.3s;
+margin-top:34px;padding:16px 40px;border-radius:50px;
+border:2px solid #fff;background:transparent;color:#fff;
+font:800 17px 'Nunito',sans-serif;cursor:pointer;transition:.3s;
 }
-
-.ebook button:hover{
-background:white;
-color:black;
-}
+.ebook button:hover{background:#fff;color:var(--cranberry)}
 
 /* FOOTER */
+footer{background:var(--pine-dark);color:var(--snow);text-align:center;padding:44px 20px}
+footer .wish{color:var(--gold);font:700 20px 'Fraunces',serif;margin-bottom:10px}
 
-footer{
-background:rgb(0, 0, 0);
-color:white;
-text-align:center;
-padding:40px;
-}
-
-@media(max-width:768px){
-.hero h1{font-size:34px}
-}
-
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:768px){.hero p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.lights i{animation:none}}
 </style>
 </head>
 
 <body>
 
-<!-- HERO -->
+<div class="lights" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 
+<!-- HERO -->
 <div class="hero">
 <div>
-
+<div class="greet">🎄 Merry Christmas &amp; Happy New Year 🎅</div>
 <h1>Bangun Brand Digital Yang Menghasilkan</h1>
-
-<p>Partner kreatif & marketing untuk UMKM dan bisnis.</p>
+<p>Partner kreatif &amp; marketing untuk UMKM dan bisnis. Rayakan Natal dengan brand yang tampil lebih bersinar.</p>
 
 <div class="cta">
 <button class="primary" onclick="scrollToId('layanan')">Lihat Layanan</button>
-<button class="secondary" onclick="scrollToId('ebook')">Promo E-book</button>
+<button class="secondary" onclick="scrollToId('ebook')">Promo Natal E-book</button>
 </div>
-
 </div>
 </div>
 
 <section id="layanan">
-
-<h2>Katalog Harga Layanan</h2>
-
+<h2>🎁 Katalog Harga Layanan</h2>
 <div class="grid" id="services"></div>
-
 </section>
 
 <section id="ebook">
-
 <div class="ebook">
-
-<h2>E-book Digital Imago</h2>
-
+<h2>🎄 E-book Digital Imago</h2>
 <p>E-book berkualitas tinggi untuk membantu Anda mengembangkan bisnis</p>
-<p>dengan desain yang minimalis dan modren.</p>
+<p>dengan desain yang minimalis dan modern.</p>
 
-<div class="discount"></div>
+<div class="discount">Spesial Natal: nantikan diskonnya! 🎁</div>
 
-
-
-<button onclick="order('E-book Digital Imago')">
-Beli E-book Sekarang
-</button>
-
+<div class="countdown" aria-label="Hitung mundur menuju Natal">
+<div class="time"><span id="d">0</span>Hari</div>
+<div class="time"><span id="h">0</span>Jam</div>
+<div class="time"><span id="m">0</span>Menit</div>
+<div class="time"><span id="s">0</span>Detik</div>
 </div>
 
+<button onclick="order('E-book Digital Imago')">Beli E-book Sekarang</button>
+</div>
 </section>
 
 <footer>
-
+<div class="wish">Selamat Natal &amp; Tahun Baru dari Imago Creative Group ✨</div>
 <strong>Imago Creative Group</strong><br>
 Instagram: @ImagoCreative.id<br>
 TikTok: @imago.creative.group
-  
 </footer>
 
 <script>
-
 const services=[
-
 ["Visual","Edit Foto","Rp 5.000 / foto"],
 ["Visual","Edit Video","Rp 5.000 / video"],
 ["Visual","Edit Canva","Rp 15.000 / desain"],
@@ -294,21 +210,15 @@ const services=[
 ["Marketing","Riset Target Audience","Rp 50.000 – Rp 100.000"],
 ["Marketing","Social Media Management","Rp 100.000 – Rp 300.000"],
 ["Marketing","Konsultasi Marketing","Rp 75.000"]
-
 ];
 
-const box=document.getElementById("services");
-
-services.forEach(s=>{
-box.innerHTML+=`
-<div class="card">
+document.getElementById("services").innerHTML=services.map(s=>`
+<div class="card ${s[0].toLowerCase()}">
 <div class="divisi">Divisi ${s[0]}</div>
 <h3>${s[1]}</h3>
 <p>${s[2]}</p>
 <button onclick="order('${s[1]}')">Pesan via WhatsApp</button>
-</div>
-`;
-});
+</div>`).join("");
 
 function order(n){
 const wa="6282281486780";
@@ -320,22 +230,43 @@ function scrollToId(id){
 document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-const target=new Date("March 22, 2026 23:59:59").getTime();
+/* Lampu natal */
+const lights=document.querySelector(".lights");
+lights.innerHTML="<i></i>".repeat(Math.ceil(innerWidth/45));
 
-setInterval(()=>{
+/* Hitung mundur ke Natal (otomatis tahun berjalan / berikutnya) */
+let year=new Date().getFullYear();
+let target=new Date(year,11,25,0,0,0).getTime();
+if(Date.now()>target+86400000) target=new Date(year+1,11,25,0,0,0).getTime();
 
-const now=new Date().getTime();
-const diff=target-now;
+function tick(){
+const diff=Math.max(0,target-Date.now());
+document.getElementById("d").innerText=Math.floor(diff/86400000);
+document.getElementById("h").innerText=Math.floor(diff%86400000/3600000);
+document.getElementById("m").innerText=Math.floor(diff%3600000/60000);
+document.getElementById("s").innerText=Math.floor(diff%60000/1000);
+}
+tick();setInterval(tick,1000);
 
-if(diff<0)return;
-
-d.innerText=Math.floor(diff/(1000*60*60*24));
-h.innerText=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
-m.innerText=Math.floor((diff%(1000*60*60))/(1000*60));
-s.innerText=Math.floor((diff%(1000*60))/1000);
-
-},1000);
-
+/* Salju turun */
+(function(){
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const c=document.getElementById("snow"),x=c.getContext("2d");
+let w,h,flakes=[];
+function size(){w=c.width=innerWidth;h=c.height=innerHeight}
+size();addEventListener("resize",size);
+for(let i=0;i<70;i++)flakes.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.6+1,v:Math.random()*.8+.4,o:Math.random()*Math.PI*2});
+(function draw(){
+x.clearRect(0,0,w,h);
+x.fillStyle="rgba(255,255,255,.9)";
+flakes.forEach(f=>{
+f.y+=f.v;f.o+=.01;f.x+=Math.sin(f.o)*.5;
+if(f.y>h){f.y=-5;f.x=Math.random()*w}
+x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();
+});
+requestAnimationFrame(draw);
+})();
+})();
 </script>
 
 </body>
