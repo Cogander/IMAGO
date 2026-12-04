@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Imago Creative Group | Merry Christmas 🎄 Jasa Desain, Kreatif & Marketing</title>
+<title>Mydesain | Merry Christmas 🎄 Jasa Desain, Kreatif & Marketing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -95,7 +95,6 @@ box-shadow:0 8px 24px rgba(15,61,46,.1);
 }
 .card.kreatif{border-top-color:var(--gold)}
 .card.marketing{border-top-color:var(--pine)}
-.divisi{font-size:13px;color:#7a6f5c;font-weight:600}
 .card h3{margin:8px 0 4px;font-size:20px;color:var(--pine-dark)}
 .card p{font-weight:700;color:var(--cranberry)}
 .card button{
@@ -162,7 +161,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 <section id="ebook">
 <div class="ebook">
-<h2>🎄 E-book Digital Imago</h2>
+<h2>🎄 E-book Digital Mydesain</h2>
 <p>E-book berkualitas tinggi untuk membantu Anda mengembangkan bisnis</p>
 <p>dengan desain yang minimalis dan modern.</p>
 
@@ -175,15 +174,16 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <div class="time"><span id="s">0</span>Detik</div>
 </div>
 
-<button onclick="order('E-book Digital Imago')">Beli E-book Sekarang</button>
+<button onclick="order('E-book Digital Mydesain')">Beli E-book Sekarang</button>
 </div>
 </section>
 
 <footer>
-<div class="wish">Selamat Natal &amp; Tahun Baru dari Imago Creative Group ✨</div>
-<strong>Imago Creative Group</strong><br>
-Instagram: @ImagoCreative.id<br>
-TikTok: @imago.creative.group
+<div class="wish">Selamat Natal &amp; Tahun Baru dari Mydesain ✨</div>
+<strong>PT.Mydesain Studio indonesia</strong><br>
+Instagram: @mydesain.studio<br>
+TikTok: @mydesain.studio
+Email: hello.mydesain@gmail.com
 </footer>
 
 <script>
@@ -214,7 +214,6 @@ const services=[
 
 document.getElementById("services").innerHTML=services.map(s=>`
 <div class="card ${s[0].toLowerCase()}">
-<div class="divisi">Divisi ${s[0]}</div>
 <h3>${s[1]}</h3>
 <p>${s[2]}</p>
 <button onclick="order('${s[1]}')">Pesan via WhatsApp</button>
@@ -222,7 +221,7 @@ document.getElementById("services").innerHTML=services.map(s=>`
 
 function order(n){
 const wa="6282281486780";
-const text=encodeURIComponent("Halo Imago Creative Group, saya ingin memesan: "+n);
+const text=encodeURIComponent("Halo Mydesain, saya ingin memesan: "+n);
 window.open(`https://wa.me/${wa}?text=${text}`,"_blank");
 }
 
